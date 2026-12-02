@@ -1,50 +1,22 @@
-
-// PrantoScript Portfolio
-
-document.addEventListener("DOMContentLoaded", () => {
-
-  // Smooth scrolling for navigation links
-  document.querySelectorAll('a[href^="#"]').forEach(link => {
-    link.addEventListener("click", function (event) {
-      const target = document.querySelector(this.getAttribute("href"));
-
-      if (target) {
-        event.preventDefault();
-        target.scrollIntoView({
-          behavior: "smooth",
-          block: "start"
-        });
-      }
-    });
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((entry) => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
   });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-  // Reveal sections when scrolling
-  const sections = document.querySelectorAll(
-    ".section, .contact-section, .info-card, .journey-item"
-  );
+const menuToggle = document.getElementById('menuToggle');
+const nav = document.getElementById('nav');
+menuToggle.addEventListener('click', () => nav.classList.toggle('open'));
+nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => nav.classList.remove('open')));
 
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.add("visible");
-        observer.unobserve(entry.target);
-      }
-    });
-  }, {
-    threshold: 0.12
-  });
-
-  sections.forEach(section => {
-    section.classList.add("reveal");
-    observer.observe(section);
-  });
-
-  // Footer year
-  const footerText = document.querySelector("footer p");
-
-  if (footerText) {
-    footerText.textContent =
-      `© ${new Date().getFullYear()} Pranto Biswas. Crafted with purpose.`;
+const glow = document.querySelector('.cursor-glow');
+window.addEventListener('pointermove', (event) => {
+  if (window.matchMedia('(pointer:fine)').matches) {
+    glow.style.left = `${event.clientX}px`;
+    glow.style.top = `${event.clientY}px`;
   }
-
 });
